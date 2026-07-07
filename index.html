@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avinash Essarapu | Backend Engineer Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: '#131a2c',
+                        darkCardHover: '#1c253c',
+                        accentBlue: '#38bdf8',
+                        accentPurple: '#a855f7',
+                        slateBorder: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border:hover {
+            border-color: transparent;
+            background-image: linear-gradient(#131a2c, #131a2c), linear-gradient(135deg, #38bdf8, #a855f7);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-300 font-sans antialiased selection:bg-accentBlue/30 overflow-x-hidden relative">
+
+    <!-- Ambient Decorative Background Glows -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-accentBlue/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute top-[1200px] right-1/4 w-[400px] h-[400px] bg-accentPurple/5 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <nav class="fixed top-0 left-0 w-full bg-darkBg/75 backdrop-blur-md border-b border-slateBorder z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-black tracking-tighter gradient-text">AE.</a>
+            
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#home" class="text-slate-400 hover:text-white transition-colors duration-200">Home</a>
+                <a href="#about" class="text-slate-400 hover:text-white transition-colors duration-200">About</a>
+                <a href="#skills" class="text-slate-400 hover:text-white transition-colors duration-200">Skills</a>
+                <a href="#projects" class="text-slate-400 hover:text-white transition-colors duration-200">Projects</a>
+                <a href="#experience" class="text-slate-400 hover:text-white transition-colors duration-200">Experience</a>
+                <a href="#contact" class="px-4 py-2 bg-slate-800 text-white hover:bg-slate-700 rounded-lg border border-slate-700 transition-all duration-200">Contact Me</a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-btn" class="md:hidden text-slate-400 hover:text-white focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkCard/95 border-b border-slateBorder px-6 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block text-slate-400 hover:text-accentBlue py-2 font-medium">Home</a>
+            <a href="#about" class="block text-slate-400 hover:text-accentBlue py-2 font-medium">About</a>
+            <a href="#skills" class="block text-slate-400 hover:text-accentBlue py-2 font-medium">Skills</a>
+            <a href="#projects" class="block text-slate-400 hover:text-accentBlue py-2 font-medium">Projects</a>
+            <a href="#experience" class="block text-slate-400 hover:text-accentBlue py-2 font-medium">Experience</a>
+            <a href="#contact" class="block text-slate-400 hover:text-accentBlue py-2 font-medium">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 relative">
+        <div class="max-w-4xl text-center space-y-8 z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-900 border border-slate-800 text-accentBlue text-xs font-semibold rounded-full tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-accentBlue animate-pulse"></span> Open for Engineering Opportunities
+            </div>
+            
+            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white leading-none">
+                Hi, I'm <span class="gradient-text">Avinash Essarapu</span>
+            </h1>
+            
+            <p class="text-xl sm:text-3xl text-slate-400 font-semibold tracking-tight">
+                Computer Science & Engineering Student
+            </p>
+            
+            <p class="text-slate-400 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed font-light">
+                Specializing in full-stack architectures, high-performance Java backend development, and scalable distributed systems using modern enterprise paradigms.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <a href="#projects" class="px-8 py-3.5 bg-gradient-to-r from-accentBlue to-accentPurple text-slate-950 font-bold rounded-xl hover:shadow-[0_0_30px_rgba(56,189,248,0.3)] transition-all duration-300 flex items-center gap-2">
+                    Explore My Projects <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <!-- Link your local resume file path here (e.g., resume.pdf) -->
+                <a href="Resume_AvinashEssarapu.pdf" download class="px-8 py-3.5 bg-slate-900 hover:bg-slate-800/80 text-white font-semibold rounded-xl border border-slate-800 transition-all duration-200 flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+                </a>
+            </div>
+            
+            <div class="flex justify-center space-x-6 pt-8 text-slate-500">
+                <a href="https://www.linkedin.com/in/avinash-essarapu-2a53a32a9/" target="_blank" class="hover:text-white transition-colors duration-200">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+                <a href="mailto:mailtoavinash@gmail.com" class="hover:text-white transition-colors duration-200">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce opacity-40">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-white"></i>
+        </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section id="about" class="py-32 bg-slate-900/30 border-t border-b border-slateBorder/60 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <div class="md:w-3/5 space-y-6">
+                    <div class="space-y-2">
+                        <span class="text-xs uppercase font-bold tracking-widest text-accentBlue block">Background</span>
+                        <h2 class="text-3xl font-bold tracking-tight text-white">Engineering with Purpose</h2>
+                    </div>
+                    <p class="text-base sm:text-lg leading-relaxed text-slate-400 font-light">
+                        I am a dedicated Computer Science student with strong problem-solving skills, team collaboration capabilities, and technical implementation competence under strict time constraints. Confident in sharing knowledge, presenting innovative ideas, and actively contributing to technical discussions .
+                    </p>
+                    <div class="bg-darkCard/50 border border-slateBorder p-6 rounded-2xl flex items-start gap-4">
+                        <div class="p-3 bg-accentPurple/10 rounded-xl shrink-0">
+                            <i data-lucide="users" class="w-6 h-6 text-accentPurple"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-1">Collaborative Leadership</h4>
+                            <p class="text-sm text-slate-400 leading-relaxed font-light">
+                                Maintained effective team management with innovative problem representation during critical team environments . Recognized for exceptional technical execution, strong collaborative spirit, and decisive project management under tight constraints .
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Refined Premium Education Card -->
+                <div class="md:w-2/5 w-full bg-gradient-to-b from-darkCard to-darkBg border border-slateBorder rounded-2xl p-8 relative overflow-hidden group shadow-xl">
+                    <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-accentBlue to-accentPurple"></div>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="text-xs uppercase font-bold tracking-widest text-accentBlue bg-accentBlue/10 px-3 py-1 rounded-full">B.Tech Program</span>
+                        <i data-lucide="graduation-cap" class="text-slate-500 w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1 tracking-tight">Computer Science Engineering</h3>
+                    <p class="text-sm text-slate-400 mb-2 font-light">Lendi Institute of Engineering and Technology </p>
+                    <p class="text-xs text-slate-500 mb-6">Graduation Year: 2027 </p>
+                    
+                    <div class="pt-6 border-t border-slateBorder flex items-baseline justify-between">
+                        <div>
+                            <span class="text-4xl font-black text-white tracking-tight">8.5</span>
+                            <span class="text-sm text-slate-500 ml-1">/ 10</span>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded">CGPA Scale </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-32 px-6">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <div class="text-center md:text-left space-y-2">
+                <span class="text-xs uppercase font-bold tracking-widest text-accentPurple block">Competencies</span>
+                <h2 class="text-3xl font-bold tracking-tight text-white">Technical Ecosystem</h2>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Languages -->
+                <div class="bg-darkCard/40 border border-slateBorder p-6 rounded-xl space-y-4">
+                    <div class="flex items-center gap-2 text-white font-semibold text-sm tracking-wider uppercase">
+                        <i data-lucide="terminal" class="w-4 h-4 text-accentBlue"></i> Programming 
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">Java </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">C++ </span>
+                    </div>
+                </div>
+                <!-- Frameworks -->
+                <div class="bg-darkCard/40 border border-slateBorder p-6 rounded-xl space-y-4">
+                    <div class="flex items-center gap-2 text-white font-semibold text-sm tracking-wider uppercase">
+                        <i data-lucide="layers" class="w-4 h-4 text-accentBlue"></i> Frameworks & Web 
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">Spring Boot </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">Spring Data JPA </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">Spring Security </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">HTML </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">CSS </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">Tailwind CSS </span>
+                    </div>
+                </div>
+                <!-- Databases -->
+                <div class="bg-darkCard/40 border border-slateBorder p-6 rounded-xl space-y-4">
+                    <div class="flex items-center gap-2 text-white font-semibold text-sm tracking-wider uppercase">
+                        <i data-lucide="database" class="w-4 h-4 text-accentBlue"></i> Databases 
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-sm px-3 py-1.5 rounded-lg font-medium">MySQL </span>
+                    </div>
+                </div>
+                <!-- Core CS -->
+                <div class="bg-darkCard/40 border border-slateBorder p-6 rounded-xl space-y-4">
+                    <div class="flex items-center gap-2 text-white font-semibold text-sm tracking-wider uppercase">
+                        <i data-lucide="book-markdown" class="w-4 h-4 text-accentBlue"></i> Core CS Concepts 
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-md font-medium">DSA </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-md font-medium">OOPs </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-md font-medium">DBMS </span>
+                        <span class="bg-slate-900 border border-slate-800 text-slate-300 text-xs px-2.5 py-1.5 rounded-md font-medium">CN </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Tools Banner -->
+            <div class="bg-gradient-to-r from-darkCard to-slate-900 border border-slateBorder rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-inner">
+                <div class="flex items-center gap-2.5 text-xs font-bold text-slate-400 uppercase tracking-widest">
+                    <i data-lucide="sliders" class="w-4 h-4 text-accentPurple"></i> Tools & Platforms :
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">Git </span>
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">GitHub </span>
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">VS Code </span>
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">WebSockets </span>
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">JWT </span>
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">ChatGPT </span>
+                    <span class="bg-darkBg border border-slate-800 text-slate-400 text-sm px-3.5 py-1.5 rounded-lg">Claude AI </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 bg-slate-900/30 border-t border-b border-slateBorder/60 px-6">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase font-bold tracking-widest text-accentBlue block">Portfolio Highlight</span>
+                <h2 class="text-3xl font-bold tracking-tight text-white">Engineering Benchmarks</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1: Tour Alert (Premium Look) -->
+                <div class="bg-darkCard border border-slateBorder rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] gradient-border border-2 relative">
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] bg-accentPurple/10 text-accentPurple border border-accentPurple/20 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Jan 2025 - Mar 2025 </span>
+                            <i data-lucide="zap" class="w-4 h-4 text-accentPurple"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-accentBlue transition-colors duration-200">TourAlert Engine </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            Designed and engineered a full-stack public safety backend architecture enabling real-time crowd-sourced incident and weather hazard reporting for travelers . Integrated secure stateless authentication and access controls leveraging Spring Security and JSON Web Tokens (JWT) . Implemented a low-latency real-time notification engine using WebSockets . Also structured automated wallet generation parameters .
+                        </p>
+                    </div>
+                    <div class="p-8 pt-0">
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slateBorder/60">
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Java </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Spring Boot </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Spring Security </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">JWT </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">WebSockets </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Public Grievance -->
+                <div class="bg-darkCard border border-slateBorder rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] border-2">
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] bg-accentBlue/10 text-accentBlue border border-accentBlue/20 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Oct 2024 - Dec 2024 </span>
+                            <i data-lucide="globe" class="w-4 h-4 text-accentBlue"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-accentBlue transition-colors duration-200">Public Grievance System </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            Architected scalable RESTful APIs utilizing Spring Data JPA for secure data persistence and optimized database communication . Implemented a robust Role-Based Access Control (RBAC) mechanism for Admin and Citizen roles, establishing secure endpoints . Engineered a global exception-handling architecture to ensure backend reliability .
+                        </p>
+                    </div>
+                    <div class="p-8 pt-0">
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slateBorder/60">
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Java </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Spring Boot </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Spring Data JPA </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">MySQL </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Tailwind CSS </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Smart Certify -->
+                <div class="bg-darkCard border border-slateBorder rounded-2xl overflow-hidden flex flex-col justify-between group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] border-2">
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Web3 Decentralized</span>
+                            <i data-lucide="link-2" class="w-4 h-4 text-emerald-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-accentBlue transition-colors duration-200">Smart Certify Ecosystem </h3>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            Built a decentralized certification layout targeting secure record preservation . Leveraged distributed Ethereum ledger capabilities to implement programmable verification structures using smart contracts, completely mitigating central tampering vulnerabilities .
+                        </p>
+                    </div>
+                    <div class="p-8 pt-0">
+                        <div class="flex flex-wrap gap-1.5 pt-4 border-t border-slateBorder/60">
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Python </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">web3.py </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Ethereum </span>
+                            <span class="bg-slate-900 text-xs font-medium text-slate-400 px-2.5 py-1 rounded border border-slate-800">Django </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Internships Section -->
+    <section id="experience" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto space-y-16">
+            <div class="text-center space-y-2">
+                <span class="text-xs uppercase font-bold tracking-widest text-accentPurple block">Milestones</span>
+                <h2 class="text-3xl font-bold tracking-tight text-white">Experience Timeline</h2>
+            </div>
+            
+            <div class="relative border-l-2 border-slateBorder ml-4 space-y-12">
+                <!-- Timeline 1 -->
+                <div class="relative pl-8 group">
+                    <div class="absolute -left-[9px] top-1.5 bg-darkBg border-2 border-accentPurple w-4 h-4 rounded-full transition-all duration-300 group-hover:bg-accentPurple shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+                    <div class="bg-darkCard/50 border border-slateBorder p-6 rounded-2xl transition-all duration-200 hover:border-slate-700">
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white tracking-tight">Employability Skill Job Ready Virtual Internship </h3>
+                                <p class="text-sm font-medium text-accentPurple mt-0.5">EduSkills Foundation </p>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg">Oct 2024 - Dec 2024 </span>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            Participated in a structured curriculum focused on industry-readiness, collaborative workflows, and foundational software engineering principles .
+                        </p>
+                    </div>
+                </div>
+                <!-- Timeline 2 -->
+                <div class="relative pl-8 group">
+                    <div class="absolute -left-[9px] top-1.5 bg-darkBg border-2 border-accentBlue w-4 h-4 rounded-full transition-all duration-300 group-hover:bg-accentBlue shadow-[0_0_10px_rgba(56,189,248,0.5)]"></div>
+                    <div class="bg-darkCard/50 border border-slateBorder p-6 rounded-2xl transition-all duration-200 hover:border-slate-700">
+                        <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white tracking-tight">Ethical Hacking Virtual Internship </h3>
+                                <p class="text-sm font-medium text-accentBlue mt-0.5">EduSkills Foundation </p>
+                            </div>
+                            <span class="text-xs font-medium text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg">Jul 2024 - Sep 2024 </span>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed font-light">
+                            Gained foundational knowledge in cybersecurity, network vulnerability identification, data security protocols, and secure coding practices .
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <section id="contact" class="py-24 bg-gradient-to-t from-black to-darkBg border-t border-slateBorder px-6 relative">
+        <div class="max-w-4xl mx-auto text-center space-y-12">
+            <div class="space-y-3">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Let's Connect</h2>
+                <p class="text-slate-400 max-w-md mx-auto font-light">
+                    Whether you are recruiting for backend roles or looking to talk backend systems optimization, drop me a message.
+                </p>
+            </div>
+            
+            <!-- Flex wrap combined with break-all handles overflow perfectly -->
+            <div class="flex flex-wrap justify-center gap-4 max-w-xl mx-auto">
+                <a href="mailto:mailtoavinash@gmail.com" class="flex-1 min-w-[260px] bg-darkCard border border-slateBorder p-5 rounded-xl flex items-center gap-4 hover:border-accentBlue/60 hover:bg-darkCardHover transition-all duration-200 group overflow-hidden">
+                    <div class="p-3 bg-accentBlue/10 text-accentBlue rounded-lg group-hover:scale-110 transition-transform shrink-0">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left min-w-0">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold block tracking-wider">Email Direct</span>
+                        <span class="text-sm font-semibold text-white block break-all">mailtoavinash@gmail.com </span>
+                    </div>
+                </a>
+                <a href="tel:+916303867852" class="flex-1 min-w-[260px] bg-darkCard border border-slateBorder p-5 rounded-xl flex items-center gap-4 hover:border-accentPurple/60 hover:bg-darkCardHover transition-all duration-200 group overflow-hidden">
+                    <div class="p-3 bg-accentPurple/10 text-accentPurple rounded-lg group-hover:scale-110 transition-transform shrink-0">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-left min-w-0">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold block tracking-wider">Call In</span>
+                        <span class="text-sm font-semibold text-white block break-all">+91 6303867852 </span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="pt-16 border-t border-slateBorder/40 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>&copy; 2026 Avinash Essarapu. All Rights Reserved.</p>
+                <p class="font-light">Architected with Tailwind CSS & Lucide Icons</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engine / UI Management Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Mobile Dropdown Controller
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Event dismissal inside menus
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
+</body>
+</html>
